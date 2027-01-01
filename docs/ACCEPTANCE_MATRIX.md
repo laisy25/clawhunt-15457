@@ -12,7 +12,7 @@ records what was actually executed and what was not.
 | 2 | Reference project runs in the stated environment; game is playable and verifiable | `reference/build/web-mobile`; `reference/`; `ENVIRONMENT.md`; `tests/`; `evidence/` | Chrome 159 loads the prebuilt at 1280×720. `npm run test:e2e` = 19/19 checks (title, real keyboard/mouse, fire, reload, pause freeze, resume, weapon switch, dash, boss, win, lose, restart, no console errors). `npm test` = 25/25. Reference build exit code 36. |
 | 3 | At least one acceptance material (executable test or Agent playtest with rubric); both preferred | `tests/unit/*.test.mjs`; `tests/e2e/run.mjs`; `playtest/AGENT_PLAYTEST.md`; `playtest/rubric.md`; `playtest/rubric.json` | Two kinds delivered: Node deterministic tests + Chrome E2E, and a 10–15 min Agent plan with a 100-point rubric (victory and ≥70 pass). A self-test record is also included, clearly marked non-independent. |
 | 4 | Each acceptance corresponds to the original requirement, with clear pass conditions | This matrix (§2–§3); `TASK.md`; `docs/VERIFICATION.md` | Each requirement R1–R10 maps to test IDs/rubric items and a measurable condition. Known-answer examples (60 tick = 240 px, dash = 180 px/12-tick i-frames/48-tick cooldown, reload = 66 ticks, Boss 66%/33%) are in the tests and TASK. |
-| 5 | Project and asset sources and licenses | `SOURCES.md`; `LICENSE`; `LICENSE-ASSETS.md`; `THIRD_PARTY_NOTICES.md`; `licenses/`; `starter/assets/art/manifest.json` | Code/docs MIT; original SVG/PNG/screenshots CC0; Cocos Engine MIT with local license text; editor not distributed; no external/purchased assets, real data, privacy or credentials. |
+| 5 | Project and asset sources and licenses | `SOURCES.md`; `LICENSE`; `LICENSE-ASSETS.md`; `THIRD_PARTY_NOTICES.md`; `licenses/`; `starter/assets/art/manifest.json` | Code/docs MIT; original SVG/PNG/screenshots CC0; Cocos Engine MIT plus upstream third-party license texts (Spine/DragonBones texts included; those unused modules disabled in `engine.json` and absent from the rebuilt build); editor not distributed; no external/purchased assets, real data, privacy or credentials. |
 
 ## 2. Requirement-to-check map
 
@@ -27,7 +27,7 @@ records what was actually executed and what was not.
 | R7 | Three-phase Overseer boss, 66%/33% thresholds, phase-specific attacks, win | `BOSS-01/02`, E2E boss phase 2 | Boss 600/900 stays phase 1; 594/900 → phase 2; 297/900 → phase 3 on next tick; killing boss → victory/score 2000; E2E stops at tick 3100 with phase 2 | `TASK.md` §5.4; screenshot 06 |
 | R8 | Title, HUD, pause freeze, resume, restart, result, controls | E2E 19 checks | Title/controls; click starts; pause freezes tick; resume; result overlay; Enter restart; no errors | screenshots 01–06; `README.md` |
 | R9 | Fixed 60 Hz, seed, deterministic replay, test hook, `__OC_RESULT__` | `DETERMINISM-01`, `REPLAY-01/02`, E2E hashes | Same seed+inputs → same hash; different seed differs; 4066-frame win fixture → victory/tick/score/HP/hash `677d1c5e`; 537-frame idle → defeat/hash `8d0430d7`; Node and Chrome hashes agree | `tests/fixtures/`; `TASK.md` §4/§8; E2E JSON |
-| R10 | Original/derived sources, licenses, no restricted content | `STARTER-01/02`, source/license inspection | Sprite manifest 22 files; no reference test hook in starter; source/license files present; MIT/CC0/third-party notices | `SOURCES.md`, licenses, manifests |
+| R10 | Original/derived sources, licenses, no restricted content | `STARTER-01/02`, source/license inspection | Sprite manifest 22 files; required starter sim API/Cocos component binding remains intact; source/license files present; MIT/CC0/third-party notices including engine third-party texts | `SOURCES.md`, licenses, manifests |
 
 ## 3. Known-answer conditions (reference)
 
@@ -67,6 +67,7 @@ records what was actually executed and what was not.
 | --- | --- | --- |
 | Cocos Creator 3.8.8 reference web-mobile build | exit 36 | `evidence/build.txt`, Cocos log |
 | Cocos Creator 3.8.8 starter web-mobile build | exit 36 | `evidence/build.txt` |
+| Candidate-path check (reference sim/renderer copied into starter) | `test:starter` 22 pass / 0 fail / 3 skipped; smoke OK | `evidence/candidate-path.txt` |
 | Node behavior tests `npm test` | 25/25 pass | `evidence/unit-tests.txt` |
 | Chrome E2E `npm run test:e2e` | 19/19 pass | `evidence/e2e.json`, `evidence/e2e.txt`, screenshots |
 | Winning replay (Node) | victory, 4066 ticks, score 6850, HP 84, hash `677d1c5e` | `evidence/unit-tests.txt`, `tests/fixtures/replay-win.json` |
@@ -74,7 +75,7 @@ records what was actually executed and what was not.
 | Idle defeat replay | defeat, 537 ticks, hash `8d0430d7` | `evidence/unit-tests.txt`, `evidence/e2e.json` |
 | Starter smoke | OK, 22 sprites, scene bound | `npm --prefix starter run smoke` output |
 | Seed-2 scripted self-test | victory, 4047 ticks, score 7000, HP 76, hash `55825396` | `playtest/PLAYTEST_RECORD.md`, `tests/fixtures/replay-win-seed2.json` |
-| State-assisted UI self-test (real input) | victory, 4225 ticks, 70.4 s, score 7000, HP 60, hash `0bb80de9`; no console errors | `evidence/ui-bot.json`, `screenshots/ui-bot-*.png` |
+| State-assisted UI self-test (real input) | victory, 4171 ticks, 69.5 s, score 7000, HP 76, hash `001bfac2`; no console errors | `evidence/ui-bot.json`, `screenshots/ui-bot-*.png` |
 
 ## 6. What is not verified / known gaps
 
@@ -94,7 +95,10 @@ records what was actually executed and what was not.
   a GUI opening of the project on another OS/editor build is not verified.
   The checked-in prebuilt lets the game be played without the editor.
 - Cocos Creator is not redistributed; the prebuilt includes the MIT Cocos
-  Engine. The default splash/startup screen is retained.
+  Engine. Engine third-party license texts are in
+  `licenses/cocos-engine-third-party/`; the unused Spine/DragonBones modules
+  are disabled and their runtime is not in the rebuilt prebuilt. The default
+  splash/startup screen is retained.
 - The sprite pack is optional and not loaded by the reference renderer.
 - `playtest` self-test does not exercise manual reload or pause; those were
   covered by automated E2E, not by an independent playtest.

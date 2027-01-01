@@ -1,6 +1,6 @@
 {
   "package": "OVERLOAD CORRIDOR",
-  "startedAt": "2027-01-01T14:32:51.418Z",
+  "startedAt": "2027-01-01T15:16:09.977Z",
   "node": "v24.14.0",
   "checks": [
     {
@@ -21,7 +21,7 @@
     {
       "name": "WASD moves the player",
       "pass": true,
-      "detail": "x=124"
+      "detail": "x=116"
     },
     {
       "name": "mouse fire consumes ammunition and produces shots",
@@ -31,7 +31,7 @@
     {
       "name": "R starts a reload",
       "pass": true,
-      "detail": "reload=58"
+      "detail": "reload=59"
     },
     {
       "name": "Escape pauses and freezes the simulation",
@@ -41,7 +41,7 @@
     {
       "name": "Escape resumes the simulation",
       "pass": true,
-      "detail": "playing/100"
+      "detail": "playing/98"
     },
     {
       "name": "Digit2 switches to the scatter weapon",
@@ -86,7 +86,7 @@
     {
       "name": "Enter restarts after defeat",
       "pass": true,
-      "detail": "{\"phase\":\"playing\",\"tick\":14,\"hp\":100}"
+      "detail": "{\"phase\":\"playing\",\"tick\":16,\"hp\":100}"
     },
     {
       "name": "the winning replay passes the boss phase-2 point",
@@ -108,6 +108,6 @@
     "evidence/screenshots/06-boss.png"
   ],
   "errors": [],
-  "finishedAt": "2027-01-01T14:32:59.919Z",
+  "finishedAt": "2027-01-01T15:16:18.785Z",
   "ok": true
 }

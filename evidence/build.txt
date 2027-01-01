@@ -10,22 +10,21 @@ Commands (run from the delivery workspace):
   CocosCreator.exe --project <repo>/starter   --build "platform=web-mobile;buildPath=<repo>/starter/build"
 
 Results:
-  reference: exit code 36 (success), build task finished in 14 s
+  reference: exit code 36 (success), build task finished in 1 min 49 s
     output: reference/build/web-mobile
-    output: 26 files, 3,487,582 bytes
+    output: 19 files, 2,558,709 bytes (engine module config disables Spine and DragonBones)
     log: evidence/cocos-reference-build.log (local paths redacted to <local-path>)
   starter:   exit code 36 (success), build task finished in 13 s
     output: starter/build/web-mobile (local verification output; not committed;
             starter/.gitignore excludes build/)
-    output: 26 files, 3,460,396 bytes
+    output: 19 files, 2,531,523 bytes
     log: evidence/cocos-starter-build.log (local paths redacted to <local-path>)
 
 Selected SHA-256 of reference build artifacts:
   index.html                               d4d05492ec96542081f1d76a6a615f9ae927913989e950dde5ecb8cfa0190ab9
   application.js                           359f85dd922e2568aa991af95a5c356a0102042c8918252987bfbd37f2153eb2
-  cocos-js/cc.js                           3258b1dfbb429210a817141d2116d18db2255eda4d280be6499a960744acbf9e
   assets/main/config.json                  08407ea0acc18741e57628693966dd9b17f2e131f00cbb0c349b9afa13137ea9
-  cocos-js/_virtual_cc-Bp5iGE8z.js          2,522,764 bytes (engine runtime chunk)
+  cocos-js/cc.js                           2,222,166 bytes; SHA-256 65d5a19b3daba139c4e4cce1f018376754900a50e3df64a75cee7c319504e30a
 
 Cocos CLI exit codes: 32 = invalid build parameters, 34 = unexpected build
 error, 36 = build success (per Cocos Creator 3.8 “Publish from the Command
@@ -37,5 +36,9 @@ Notes:
   - The starter build is a local verification artifact; it is intentionally
     excluded from git. The starter itself is committed.
   - The build includes Cocos Engine 3.8.8 (MIT). Cocos Creator itself is not
-    distributed. Local filesystem paths in the raw stdout logs were redacted
-    before committing.
+    distributed. The engine module config disables the unused Spine and
+    DragonBones modules; the rebuilt output contains no spine*/dragon-bone*
+    runtime files. Upstream engine third-party license texts are in
+    licenses/cocos-engine-third-party/.
+  - Local filesystem paths in the raw stdout logs were redacted before
+    committing. The manifest/README were regenerated after the rebuild.

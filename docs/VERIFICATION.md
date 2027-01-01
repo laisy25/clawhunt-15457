@@ -12,14 +12,18 @@ commit and the post-push clone verification.
 
 | Target | Command | Result |
 | --- | --- | --- |
-| Reference | `CocosCreator.exe --project <repo>/reference --build "platform=web-mobile;buildPath=<repo>/reference/build"` | exit 36; 14 s; 26 files, 3,487,582 bytes |
-| Starter | `CocosCreator.exe --project <repo>/starter --build "platform=web-mobile;buildPath=<repo>/starter/build"` | exit 36; 13 s; 26 files, 3,460,396 bytes (local check output, not committed) |
+| Reference | `CocosCreator.exe --project <repo>/reference --build "platform=web-mobile;buildPath=<repo>/reference/build"` | exit 36; 1 min 49 s; 19 files, 2,558,709 bytes |
+| Starter | `CocosCreator.exe --project <repo>/starter --build "platform=web-mobile;buildPath=<repo>/starter/build"` | exit 36; 13 s; 19 files, 2,531,523 bytes (local check output, not committed) |
 
 Cocos Creator 3.8.8 installer: 1,027,270,586 bytes, SHA-256
 `E365030AA4F24B515F499CF093CD86FDF38A0F763B5FBCACB20E96253E0FCC0B`.
 The reference build is checked in; the starter build is intentionally not.
 Build logs are in `evidence/cocos-*-build.log`; local paths in those logs were
-redacted. `evidence/build.txt` lists selected output hashes.
+redacted. `evidence/build.txt` lists selected output hashes. The reference and
+starter `engine.json` files disable the unused Spine and DragonBones modules;
+the rebuilt outputs contain no `spine*` or `dragon-bone*` runtime files. The
+Cocos Engine's upstream third-party license texts (34 files, including Spine
+and DragonBones) are in `licenses/cocos-engine-third-party/`.
 
 ## 2. Unit / simulation tests
 
@@ -32,7 +36,8 @@ Result: **25 tests, 25 pass, 0 fail** (`evidence/unit-tests.txt`).
 
 - 23 tests in `tests/unit/core.test.mjs`: 20 behavior tests that run for any
   sim target plus `REPLAY-01`, `REPLAY-02`, `BUILD-01` (reference-only).
-- 2 tests in `tests/unit/starter.test.mjs`: starter smoke and stub/no-hook check.
+- 2 tests in `tests/unit/starter.test.mjs`: starter smoke and the required
+  public `World` API / Cocos component binding check.
 - The suite uses the pure simulation bundled by `tools/build-sim.mjs`; no
   Cocos editor or browser is needed for it.
 - The full 25 on reference includes the fixed winning/idle replay hashes and
@@ -104,14 +109,14 @@ A further engineering self-test (`tools/ui-bot.mjs`) drove the **actual
 prebuilt browser game** through real Playwright keyboard/mouse events, using
 the read-only `window.__OC_TEST__.getState()` from a `?test=1` page for
 observations. It does not call `runReplay` and does not mutate state.
-Result: **victory**, 4225 ticks / 70.4 s, wave 5, score 7000, HP 60, hash
-`0bb80de9`, no console/page errors (`evidence/ui-bot.json`,
+Result: **victory**, 4171 ticks / 69.5 s, wave 5, score 7000, HP 76, hash
+`001bfac2`, no console/page errors (`evidence/ui-bot.json`,
 `screenshots/ui-bot-gameplay.png`, `ui-bot-result.png`). This confirms that a
 full title→victory run works through the UI, but it is still **not** the
 official normal-URL, vision-only Agent protocol; it did not exercise manual
 reload or pause. It is not counted as a scored Agent pass.
 
-## 5. Starter checks
+## 5. Starter and candidate-path checks
 
 ```
 npm --prefix starter run smoke
@@ -119,13 +124,21 @@ npm --prefix starter run smoke
 
 Output: `starter smoke OK: 22 sprites; GameRoot UUID ...`. It verifies the
 Cocos project version, scene binding to `GameRoot`, 3 weapons/5 enemy types in
-the tuning data, 22 sprite files, and that the starter still contains TODO
-stubs and no reference `runReplay` hook.
+the tuning data, 22 sprite files, and the required `World` API/component
+binding. After the review-round-1 fix, it no longer asserts that the starter
+is still an unimplemented stub.
 
 `npm run test:starter` bundles the starter simulation and runs the 22
 non-reference-only tests. The delivered starter intentionally fails the
 behavior tests (its `World` methods throw TODO); after implementing the TASK
 contract, the target is all non-reference-only tests passing.
+
+**Candidate-path check (round-1 fix):** in a temporary copy, the reference
+`world.ts` and `GameRoot.ts` were copied into the starter. `npm ci`,
+`npm run test:starter` and the starter smoke then produced: **22 pass / 0 fail
+/ 3 skipped** (skipped: `REPLAY-01`, `REPLAY-02`, `BUILD-01`) and smoke OK.
+This verifies TASK §12's candidate completion standard. See
+`evidence/candidate-path.txt`.
 
 ## 6. Verification boundaries
 
@@ -151,7 +164,23 @@ contract, the target is all non-reference-only tests passing.
 - The runner environment had no network use in the game; `npm ci` and the
   Cocos download need network access once.
 
-## 7. Reproducing from the final commit
+## 7. Round-1 review fixes
+
+- Candidate acceptance path: stub/placeholder assertions were removed from the
+  starter smoke and `STARTER-02`; a candidate copy with the reference
+  `world.ts` + `GameRoot.ts` was verified (`evidence/candidate-path.txt`).
+- License: all 34 upstream Cocos Engine third-party license texts were added
+  to `licenses/cocos-engine-third-party/` (including Spine and DragonBones).
+  The unused Spine/DragonBones modules were disabled in both projects'
+  `engine.json`; after rebuilding, the reference prebuilt is 19 files /
+  2,558,709 bytes and contains no `spine*`/`dragon-bone*` files. The
+  reference/starter build logs and hashes were regenerated.
+- Re-executed after the rebuild: `npm test` 25/25, E2E 19/19, state-assisted
+  UI run victory (4171 ticks, 69.5 s, HP 76, score 7000, hash `001bfac2`).
+- No independent normal-URL Agent playtest was added; the self-test status is
+  unchanged and explicitly stated.
+
+## 8. Reproducing from the final commit
 
 The delivery note gives the 40-character commit on `main`. A fresh clone of
 that commit was installed with `npm ci` and rechecked with the test commands

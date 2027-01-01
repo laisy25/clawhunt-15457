@@ -260,7 +260,7 @@ class World {
 | DETERMINISM-01 | 同 seed+输入同哈希，不同 seed 不同 |
 | REPLAY-01/02 | reference-only：完整通关/空输入失败夹具的结果与固定哈希 |
 | BUILD-01 | reference-only：预构建 web-mobile 与 Cocos Engine 存在 |
-| STARTER-01/02 | 起始工程结构/场景绑定/素材清单；starter 不冒充参考实现 |
+| STARTER-01/02 | 起始工程结构/场景绑定/素材清单；starter 的 `World`/组件公开接口保持不变（实现后仍应通过） |
 
 - `tests/unit/core.test.mjs` 中 `REPLAY-01`、`REPLAY-02`、`BUILD-01` 在执行 `npm run test:starter` 时会跳过；其他行为测试仍会运行。reference 的 25 项测试全部通过。
 - E2E 以 1280×720 Chrome 实测：标题、真实键鼠开始/移动/射击/换弹/暂停/切枪/冲刺、胜利夹具、失败夹具、重开、Boss 阶段和 console 错误检查。
@@ -280,7 +280,7 @@ class World {
 
 - 代码、测试、题面、文档：MIT（见 `LICENSE`）。
 - `starter/assets/art` 与 `reference/assets/art` 的原创 SVG/PNG：CC0 1.0（见 `LICENSE-ASSETS.md`，由 `tools/gen-assets.py` 生成）。
-- Cocos Creator Engine 3.8.8：MIT；其版权与许可声明见 `THIRD_PARTY_NOTICES.md`。Cocos Creator 编辑器不随包分发。
+- Cocos Creator Engine 3.8.8：MIT；其版权与许可声明见 `THIRD_PARTY_NOTICES.md`。引擎自带的第三方组件（如 Spine、DragonBones 等）按其各自许可；全部上游许可文本在 `licenses/cocos-engine-third-party/`。本项目 `engine.json` 已关闭未使用的 Spine/DragonBones 模块，预构建中不包含其运行时；如重建时重新启用，请保留对应许可文本。Cocos Creator 编辑器不随包分发。
 - 运行时不加载外部图片/字体/音频；不使用真实数据、个人隐私、凭证或无权交付的第三方内容。任务场景为原创虚构。
 - 授权覆盖 AI 模型训练、评测与改写；详细来源见 `SOURCES.md`。参考成品使用 Cocos `Graphics` 程序化绘制，`starter/assets/art` 的精灵包为可选起始素材。
 

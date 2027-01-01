@@ -88,6 +88,16 @@ third-party components covered below.
   in this repository. The editor's own terms apply to any editor install.
 - Cocos Engine license text: `licenses/cocos-engine-3.8.8-LICENSE.md`.
   The default Cocos startup/splash screen is retained in the reference build.
+- The Cocos Engine distribution also contains third-party components under
+  their own licenses. All 34 upstream license texts distributed with the
+  engine are included under `licenses/cocos-engine-third-party/` (including
+  `LICENSE_spine.txt`, `SPINE_license.txt` and `LICENSE_DragonBones.txt`).
+  The project's `settings/v2/packages/engine.json` disables the unused **Spine**
+  and **DragonBones** modules, and the delivered prebuilt was rebuilt after
+  that change; the build contains no `spine*` or `dragon-bones*` runtime files.
+  If a rebuild re-enables them, retain the corresponding notices with the
+  rebuild. The engine's own MIT text remains separate from those third-party
+  terms.
 - The Cocos project uses the official empty-2D project template/settings; the
   scene is a standard 2D Canvas/Camera scene serialized in Cocos's format, with
   our component, node/component IDs, values and game content.
@@ -102,8 +112,10 @@ third-party components covered below.
   training, evaluation and rework**, subject to the MIT notice and the scope
   of the original assets. No additional permission from the delivering team is
   required for those uses.
-- Third-party components (Cocos Engine, esbuild, playwright-core, Node, Chrome)
-  remain under their own licenses; see `THIRD_PARTY_NOTICES.md` and `licenses/`.
+- Third-party components (Cocos Engine and its bundled third-party notices,
+  Spine/DragonBones texts, esbuild, playwright-core, Node, Chrome) remain under
+  their own licenses; see `THIRD_PARTY_NOTICES.md`,
+  `licenses/cocos-engine-third-party/` and `licenses/`.
 
 ## 6. What was not done and limits of the claims
 

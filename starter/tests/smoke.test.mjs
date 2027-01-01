@@ -52,14 +52,18 @@ assert.ok(/name:\s*'OVERSEER'/.test(config));
 for (const type of ['grunt', 'spitter', 'charger', 'bomber', 'boss']) {
     assert.ok(config.includes(`'${type}'`), `config missing wave/enemy type ${type}`);
 }
-assert.ok(read('assets/scripts/sim/world.ts').includes('TODO: implement World.start'));
+
+const world = read('assets/scripts/sim/world.ts');
+assert.ok(world.includes('export class World'), 'world.ts must export the World class');
+assert.ok(world.includes('tickOnce('), 'World must expose tickOnce');
+const gameRoot = read('assets/scripts/GameRoot.ts');
+assert.ok(gameRoot.includes("@ccclass('GameRoot')"), 'GameRoot must be the Cocos component');
+assert.ok(gameRoot.includes('class GameRoot'), 'GameRoot class must exist');
+const simIndex = read('assets/scripts/sim/index.ts');
+assert.ok(simIndex.includes('World'), 'sim/index.ts must export World');
 
 const manifest = JSON.parse(read('assets/art/manifest.json'));
 assert.equal(manifest.license, 'CC0-1.0');
 assert.ok(manifest.files.length >= 22, 'sprite manifest should list PNG and SVG files');
-
-const placeholder = read('assets/scripts/GameRoot.ts');
-assert.ok(placeholder.includes('STARTER'));
-assert.ok(!placeholder.includes('runReplay'), 'starter must not contain the reference test hook');
 
 console.log('starter smoke OK:', manifest.files.length, 'sprites; GameRoot UUID', scriptMeta.uuid);

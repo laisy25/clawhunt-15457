@@ -59,9 +59,9 @@ tool runs and records; it is not a claimed human-authored log.
    `55825396`). These are engineering self-tests, not independent UI playtests.
    Later added a state-assisted UI agent (`tools/ui-bot.mjs`) that reads the
    read-only `getState()` and sends real keyboard/mouse events: a full
-   title→victory run (4225 ticks, 70.4 s, HP 60, score 7000, hash
-   `0bb80de9`, no console errors). It is explicitly not the official
-   normal-URL/vision-only Agent protocol.
+   title→victory run (4171 ticks, 69.5 s, HP 76, score 7000, hash
+   `001bfac2`, no console errors) on the rebuilt build. It is explicitly not the
+   official normal-URL/vision-only Agent protocol.
 6. Created the original CC0 sprite pack with `tools/gen-assets.py`
    (11 subjects × SVG/PNG + manifest) for starter/reference.
 7. Wrote the starter from the same Cocos scaffold, replacing the game code
@@ -75,6 +75,34 @@ tool runs and records; it is not a claimed human-authored log.
 9. Ran the final reference and starter builds, `npm test`, `npm run test:e2e`,
    captured the raw logs, screenshots and JSON evidence. Generated the public
    repository commit and pushed it; verified the remote and the pushed commit.
+
+## Review round 1 fixes (2027-01-01, after independent review)
+
+The independent delivery review found two fatal issues; both were addressed
+in a follow-up commit without rewriting history:
+
+1. **Candidate acceptance path.** `starter/tests/smoke.test.mjs` and
+   `tests/unit/starter.test.mjs` previously required the starter to remain an
+   unimplemented stub (`TODO`/`STARTER`/no `runReplay`). That made a correct
+   implemented candidate fail `npm run test:starter`. The stub assertions were
+   removed; `STARTER-02` now checks the invariant public sim API and Cocos
+   component binding, which holds both before and after implementation. A
+   temporary copy with the reference `world.ts` + `GameRoot.ts` copied into the
+   starter was tested: `npm ci` OK, `npm run test:starter` 22 pass / 0 fail /
+   3 reference-only skipped, starter smoke OK (`evidence/candidate-path.txt`).
+2. **Cocos third-party notices.** The engine's bundled Spine runtime was in
+   the prebuilt without its notices. All 34 upstream engine third-party
+   license texts were added under `licenses/cocos-engine-third-party/`
+   (including `LICENSE_spine.txt`, `SPINE_license.txt`,
+   `LICENSE_DragonBones.txt`); `THIRD_PARTY_NOTICES.md`, `SOURCES.md`,
+   `TASK.md` and `README.md` were updated. In addition, the unused **Spine**
+   and **DragonBones** modules were disabled in both projects' `engine.json`,
+   and the reference/starter builds were re-run. The rebuilt reference is 19
+   files / 2,558,709 bytes with no `spine*` or `dragon-bone*` runtime files;
+   the starter rebuild is 19 files / 2,531,523 bytes (local only). `npm test`
+   (25/25), E2E (19/19), and the state-assisted UI run (victory, 4171 ticks,
+   hash `001bfac2`) were re-executed on the rebuilt reference. Build logs,
+   output hashes and sizes in `evidence/` were updated; paths were redacted.
 
 ## Facts deliberately not claimed
 

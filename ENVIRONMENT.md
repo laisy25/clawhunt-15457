@@ -8,7 +8,7 @@
 | Node.js | v24.14.0 (declared engines: `>=20.19.0`; only 24.14.0 was tested) |
 | npm | 11.9.0 (lockfile: `package-lock.json`, lockfileVersion 3) |
 | Browser | Google Chrome 159.0.8154.113, headless, WebGL via SwiftShader |
-| Game engine | Cocos Creator 3.8.8 / Cocos Engine 3.8.8 (MIT) |
+| Game engine | Cocos Creator 3.8.8 / Cocos Engine 3.8.8 (MIT; engine third-party notices under `licenses/cocos-engine-third-party/`) |
 | Cocos Creator build | Windows zip `CocosCreator-v3.8.8-win-121518.zip`, 1,027,270,586 bytes, SHA-256 `E365030AA4F24B515F499CF093CD86FDF38A0F763B5FBCACB20E96253E0FCC0B` |
 | Test tooling | `esbuild` 0.28.2 (dev), `playwright-core` 1.66.1 (dev) |
 | Browser viewport | 1280×720, deviceScaleFactor 1 |
@@ -86,8 +86,9 @@ Creator build):
   target; `REPLAY-01`, `REPLAY-02`, `BUILD-01` are reference-only (fixed
   reference hashes / checked-in prebuilt artifacts).
 - `tests/unit/starter.test.mjs`: 2 tests. Runs the standalone starter smoke
-  test and checks that the starter ships TODO stubs, not the reference test
-  hook.
+  and checks the required public `World` API / Cocos component binding. These
+  checks remain valid after implementing the starter; they do not require the
+  starter to stay a TODO stub.
 - Total `npm test` on reference: **25/25**.
 - `tests/e2e/run.mjs`: 19 checks on the prebuilt reference in Chrome:
   canvas, title, real click/keyboard/mouse, fire, reload, pause freeze, resume,
@@ -97,8 +98,8 @@ Creator build):
   537 empty frames. Their Node and Chrome hashes are checked to match.
 - `tools/ui-bot.mjs` is an optional engineering UI self-test: it reads the
   read-only `getState()` from a `?test=1` page and sends real keyboard/mouse
-  input. It completed a title→victory run (4225 ticks, 70.4 s, HP 60, score
-  7000, hash `0bb80de9`) with no console errors, but it is not the official
+  input. It completed a title→victory run (4171 ticks, 69.5 s, HP 76, score
+  7000, hash `001bfac2`) with no console errors, but it is not the official
   normal-URL/vision-only Agent protocol and is not a scored pass.
 
 ## Known limits

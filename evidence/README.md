@@ -12,6 +12,7 @@ ClawHunt delivery note.
 | `e2e.txt` | Human-readable E2E run log |
 | `e2e-stdout.txt` | Raw `npm run test:e2e` stdout (npm header + result) |
 | `ui-bot.json` | State-assisted UI self-test: read-only `getState`, real keyboard/mouse, full run |
+| `candidate-path.txt` | Round-1 candidate-path check: reference sim/renderer copied into starter; `test:starter` 22 pass / 3 reference-only skipped; smoke OK |
 | `npm-ci.txt` | `npm ci` install output |
 | `build.txt` | Reference/starter Cocos CLI build summary, output sizes, artifact SHA-256 |
 | `cocos-reference-build.log` | Raw reference Creator CLI build stdout, local paths redacted |
@@ -47,4 +48,7 @@ ClawHunt delivery note.
   official normal-URL/vision-only Agent protocol. Its screenshot files are in
   `screenshots/ui-bot-*.png`.
 - Source licenses and provenance: `SOURCES.md`, `LICENSE`,
-  `LICENSE-ASSETS.md`, `THIRD_PARTY_NOTICES.md`, `licenses/`.
+  `LICENSE-ASSETS.md`, `THIRD_PARTY_NOTICES.md`, `licenses/`. The Cocos Engine
+  upstream third-party texts (Spine/DragonBones and others) are in
+  `licenses/cocos-engine-third-party/`; those unused modules are disabled in
+  `engine.json` and absent from the rebuilt prebuilt.
