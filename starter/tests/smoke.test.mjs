@@ -42,26 +42,22 @@ const scene = read('assets/scenes/Main.scene');
 assert.ok(scene.includes(compressedUuid(scriptMeta.uuid)), 'Main.scene must attach the GameRoot script');
 
 const config = read('assets/scripts/sim/config.ts');
-for (const weapon of ["id: 'pulse'", "id: 'scatter'", "id: 'rail'"]) {
-    assert.ok(config.includes(weapon), `config missing ${weapon}`);
+for (const weapon of ['pulse', 'scatter', 'rail']) {
+    assert.ok(new RegExp(`id\\s*:\\s*['"]${weapon}['"]`).test(config), `config missing weapon ${weapon}`);
 }
 for (const type of ['grunt', 'spitter', 'charger', 'bomber', 'boss']) {
-    assert.ok(config.includes(`${type}:`), `config missing enemy ${type}`);
+    assert.ok(new RegExp(`\\b${type}\\s*:`).test(config), `config missing enemy ${type}`);
+    assert.ok(new RegExp(`['"]${type}['"]`).test(config), `config missing wave/enemy type ${type}`);
 }
-assert.ok(/name:\s*'OVERSEER'/.test(config));
-for (const type of ['grunt', 'spitter', 'charger', 'bomber', 'boss']) {
-    assert.ok(config.includes(`'${type}'`), `config missing wave/enemy type ${type}`);
-}
+assert.ok(/name\s*:\s*['"]OVERSEER['"]/.test(config));
 
 const world = read('assets/scripts/sim/world.ts');
-assert.ok(world.includes('export class World'), 'world.ts must export the World class');
-assert.ok(world.includes('tickOnce('), 'World must expose tickOnce');
-assert.ok(world.includes('injectEnemyBullet('), 'World must expose the injectEnemyBullet fixture helper');
+assert.ok(/export\s+class\s+World\b/.test(world), 'world.ts must export the World class');
+assert.ok(/tickOnce\s*\(/.test(world), 'World must expose tickOnce');
+assert.ok(/injectEnemyBullet\s*\(/.test(world), 'World must expose the injectEnemyBullet fixture helper');
 const gameRoot = read('assets/scripts/GameRoot.ts');
-assert.ok(gameRoot.includes("@ccclass('GameRoot')"), 'GameRoot must be the Cocos component');
-assert.ok(gameRoot.includes('class GameRoot'), 'GameRoot class must exist');
-const simIndex = read('assets/scripts/sim/index.ts');
-assert.ok(simIndex.includes('World'), 'sim/index.ts must export World');
+assert.ok(/@ccclass\s*\(\s*['"]GameRoot['"]\s*\)/.test(gameRoot), 'GameRoot must be the Cocos component');
+assert.ok(/class\s+GameRoot\b/.test(gameRoot), 'GameRoot class must exist');
 
 const manifest = JSON.parse(read('assets/art/manifest.json'));
 assert.equal(manifest.license, 'CC0-1.0');

@@ -129,6 +129,22 @@ coupling and making the simulation-only scope of `test:starter` explicit.
   self-test; no independent normal-URL Agent playtest). No private credentials
   or new claims were added.
 
+## Review round 3 follow-up (2027-01-01)
+
+The third review found no fatal issues. Its only technical suggestion was to
+avoid brittle candidate checks: the `22 sprites` exact count and quote-specific
+`@ccclass('GameRoot')` match. Changes:
+
+- `STARTER-01` parses the count from the smoke output and accepts **>= 22**.
+- The starter smoke and `STARTER-02` use quote/whitespace-tolerant regexes for
+  the component decorator and public `World` API; config checks accept either
+  quote style.
+- Verified with a candidate copy using double-quoted `@ccclass("GameRoot")` and
+  23 manifest entries: `test:starter` 22 pass / 0 fail / 3 skipped; smoke
+  reports 23 sprites.
+- No game code or prebuilt output changed; the existing 25/25 unit tests and
+  19/19 E2E/build evidence remain applicable.
+
 ## Facts deliberately not claimed
 
 - No human playtest, no independent Agent review, no buyer acceptance was

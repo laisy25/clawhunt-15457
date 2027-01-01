@@ -142,9 +142,11 @@ contract, the target is all non-reference-only tests passing.
 **Candidate-path check (rounds 1–2):** in a temporary copy, the reference
 `world.ts` and `GameRoot.ts` were copied into the starter. `npm ci`,
 `npm run test:starter` and the starter smoke produced: **22 pass / 0 fail /
-3 skipped** (skipped: `REPLAY-01`, `REPLAY-02`, `BUILD-01`) and smoke OK. This
-was re-run after the round-2 snapshot/injection test refactor. See
-`evidence/candidate-path.txt`.
+3 skipped** (skipped: `REPLAY-01`, `REPLAY-02`, `BUILD-01`) and smoke OK. This was re-run after the round-2 snapshot/injection test refactor. See
+`evidence/candidate-path.txt`. A separate round-3 candidate copy with a
+double-quoted `@ccclass("GameRoot")` and 23 manifest entries also produced
+22 pass / 3 skipped, with the smoke reporting 23 sprites; the structural
+checks accept >=22 sprites and do not require a particular quote spelling.
 
 ## 6. Verification boundaries
 
@@ -204,6 +206,20 @@ was re-run after the round-2 snapshot/injection test refactor. See
   playtests” versus the delivered two scripted-bot runs plus one state-assisted
   UI self-test) is disclosed in the delivery note and
   `playtest/PLAYTEST_RECORD.md`; no independent Agent playtest is claimed.
+
+## 7.2 Round-3 review follow-up
+
+- `STARTER-01` now parses the sprite count from the starter smoke and accepts
+  any count **>= 22** (the delivered starter is 22); it no longer requires the
+  literal `22 sprites`.
+- The starter smoke and `STARTER-02` now use regex checks for the `GameRoot`
+  class/decorator and public `World` API; they accept single or double quotes
+  and optional whitespace, and config checks accept either quote style.
+- A candidate copy with a double-quoted `@ccclass("GameRoot")` and 23 manifest
+  entries passed `test:starter` (22 pass / 3 reference-only skipped) and
+  reported `starter smoke OK: 23 sprites`.
+- No game code or prebuilt output changed in this round; `npm test` remains
+  25/25 and E2E remains 19/19 on the unchanged build.
 
 ## 8. Reproducing from the final commit
 

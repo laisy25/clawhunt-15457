@@ -19,18 +19,20 @@ test('STARTER-01 · starter project structure, scene binding and sprite manifest
         { encoding: 'utf8' },
     );
     assert.match(output, /starter smoke OK/);
-    assert.match(output, /22 sprites/);
+    const spriteCount = output.match(/starter smoke OK:\s*(\d+)\s+sprites/);
+    assert.ok(spriteCount, 'starter smoke must report a sprite count');
+    assert.ok(Number(spriteCount[1]) >= 22, `starter sprite manifest must contain at least 22 files, got ${spriteCount[1]}`);
 });
 
 test('STARTER-02 · starter keeps the required public sim API and Cocos component binding after implementation', () => {
     const world = read('starter/assets/scripts/sim/world.ts');
-    assert.match(world, /export class World/);
-    assert.match(world, /tickOnce\(/);
-    assert.match(world, /snapshot\(/);
-    assert.match(world, /injectEnemyBullet\(/);
+    assert.match(world, /export\s+class\s+World\b/);
+    assert.match(world, /tickOnce\s*\(/);
+    assert.match(world, /snapshot\s*\(/);
+    assert.match(world, /injectEnemyBullet\s*\(/);
     const gameRoot = read('starter/assets/scripts/GameRoot.ts');
-    assert.match(gameRoot, /@ccclass\('GameRoot'\)/);
-    assert.match(gameRoot, /class GameRoot/);
+    assert.match(gameRoot, /@ccclass\s*\(\s*['"]GameRoot['"]\s*\)/);
+    assert.match(gameRoot, /class\s+GameRoot\b/);
     const index = read('starter/assets/scripts/sim/index.ts');
     assert.match(index, /World/);
 });

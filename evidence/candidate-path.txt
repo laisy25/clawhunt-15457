@@ -23,3 +23,12 @@ the public world.injectEnemyBullet() helper for the DASH-02 i-frame fixture.
 It does not read or write world.player/enemies/bullets internals. TASK section
 7 specifies the helper. This verifies TASK section 12's candidate path after
 implementation.
+
+Round-3 tolerance check (separate temporary candidate copy):
+  - replaced the GameRoot decorator with @ccclass("GameRoot") (double quotes);
+  - added a 23rd entry to starter/assets/art/manifest.json;
+  - npm run test:starter: tests 25, pass 22, fail 0, skipped 3;
+  - starter smoke: starter smoke OK: 23 sprites; GameRoot UUID
+    5f0c2b8e-2a4d-4f6b-9c3e-7d1a2b3c4d5e.
+This confirms the structural checks accept additional sprites (>=22) and do
+not bind to single-quote decorator spelling.
