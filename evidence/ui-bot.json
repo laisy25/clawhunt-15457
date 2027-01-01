@@ -1,0 +1,34 @@
+{
+  "kind": "state-assisted UI self-test",
+  "note": "Read-only getState from ?test=1; real keyboard/mouse events; no runReplay; not the official normal-URL Agent protocol.",
+  "seed": 20261229,
+  "startedAt": "2027-01-01T14:36:23.408Z",
+  "node": "v24.14.0",
+  "attempts": [],
+  "inputsSent": 1646,
+  "finishedAt": "2027-01-01T14:37:38.486Z",
+  "seconds": 70.6,
+  "result": {
+    "result": "victory",
+    "seed": 20261229,
+    "tick": 4225,
+    "wave": 5,
+    "score": 7000,
+    "hp": 60,
+    "hash": "0bb80de9"
+  },
+  "finalState": {
+    "phase": "victory",
+    "tick": 4225,
+    "time": 70.416667,
+    "wave": 5,
+    "score": 7000,
+    "hp": 60,
+    "hash": "0bb80de9"
+  },
+  "errors": [],
+  "screenshots": [
+    "evidence/screenshots/ui-bot-gameplay.png",
+    "evidence/screenshots/ui-bot-result.png"
+  ]
+}

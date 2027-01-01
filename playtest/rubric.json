@@ -1,0 +1,72 @@
+{
+  "name": "OVERLOAD CORRIDOR Agent playtest rubric",
+  "version": "1.0",
+  "points_total": 100,
+  "pass": {
+    "requires": ["victory", "total >= 70"],
+    "note": "Victory is mandatory even if the numeric total is >=70."
+  },
+  "attempts": {
+    "max": 3,
+    "note": "Initial attempt + two restarts; 10-15 minute budget."
+  },
+  "blocks": [
+    {
+      "id": "A",
+      "name": "Progress / victory",
+      "points": 40,
+      "items": [
+        { "id": "A_victory", "points": 40, "criterion": "The run ends in victory; result JSON result=victory." },
+        { "id": "A_boss_not_killed", "points": 30, "criterion": "Reached wave 5 (Boss wave) but did not destroy the Boss." },
+        { "id": "A_wave4", "points": 20, "criterion": "Reached wave 4." },
+        { "id": "A_wave3", "points": 10, "criterion": "Reached wave 3." },
+        { "id": "A_wave2", "points": 5, "criterion": "Reached wave 2." },
+        { "id": "A_none", "points": 0, "criterion": "Did not reach wave 2, or no result." }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Mechanics use",
+      "points": 20,
+      "items": [
+        { "id": "B_dash", "points": 5, "criterion": "Dash used at least once; supported by HUD/log/screenshot." },
+        { "id": "B_three_weapons", "points": 5, "criterion": "All of PULSE, SCATTER and RAIL used at least once." },
+        { "id": "B_manual_reload", "points": 5, "criterion": "Manual reload (R) used; HUD reload state observed. Auto reload alone does not count." },
+        { "id": "B_pause_resume", "points": 5, "criterion": "Pause and resume used; PAUSED overlay observed and play returned." }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Efficiency",
+      "points": 20,
+      "items": [
+        { "id": "C_120", "points": 20, "criterion": "Victory in <=120 s of in-game time (result.tick/60)." },
+        { "id": "C_180", "points": 15, "criterion": "Victory in <=180 s." },
+        { "id": "C_240", "points": 10, "criterion": "Victory in <=240 s." },
+        { "id": "C_slower", "points": 5, "criterion": "Victory but >240 s." },
+        { "id": "C_no_victory", "points": 0, "criterion": "No victory." }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Evidence",
+      "points": 20,
+      "items": [
+        { "id": "D_title", "points": 5, "criterion": "Full 1280x720 title screenshot with controls." },
+        { "id": "D_result_screenshot", "points": 5, "criterion": "Full 1280x720 result screenshot with score/time." },
+        { "id": "D_result_json", "points": 5, "criterion": "window.__OC_RESULT__ JSON from the scored run." },
+        { "id": "D_log", "points": 5, "criterion": "Operation log with attempt, seed, result, wave, mechanics and notes." }
+      ]
+    }
+  ],
+  "isolation": {
+    "url": "normal URL; do not use ?test=1 for a scored run",
+    "input": "real keyboard/mouse only",
+    "forbidden": [
+      "modifying state or assets",
+      "injecting input via scripts",
+      "using runReplay or another test hook as a play test",
+      "reusing the reference fixtures as evidence"
+    ]
+  }
+}

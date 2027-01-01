@@ -1,0 +1,41 @@
+Cocos Creator 3.8.8 CLI web-mobile builds
+Date: 2027-01-01 (Asia/Shanghai)
+Host: Windows 11 10.0.26300, desktop session
+Creator: Cocos Creator 3.8.8, Windows x64, official zip
+Zip size: 1,027,270,586 bytes
+Zip SHA-256: E365030AA4F24B515F499CF093CD86FDF38A0F763B5FBCACB20E96253E0FCC0B
+
+Commands (run from the delivery workspace):
+  CocosCreator.exe --project <repo>/reference --build "platform=web-mobile;buildPath=<repo>/reference/build"
+  CocosCreator.exe --project <repo>/starter   --build "platform=web-mobile;buildPath=<repo>/starter/build"
+
+Results:
+  reference: exit code 36 (success), build task finished in 14 s
+    output: reference/build/web-mobile
+    output: 26 files, 3,487,582 bytes
+    log: evidence/cocos-reference-build.log (local paths redacted to <local-path>)
+  starter:   exit code 36 (success), build task finished in 13 s
+    output: starter/build/web-mobile (local verification output; not committed;
+            starter/.gitignore excludes build/)
+    output: 26 files, 3,460,396 bytes
+    log: evidence/cocos-starter-build.log (local paths redacted to <local-path>)
+
+Selected SHA-256 of reference build artifacts:
+  index.html                               d4d05492ec96542081f1d76a6a615f9ae927913989e950dde5ecb8cfa0190ab9
+  application.js                           359f85dd922e2568aa991af95a5c356a0102042c8918252987bfbd37f2153eb2
+  cocos-js/cc.js                           3258b1dfbb429210a817141d2116d18db2255eda4d280be6499a960744acbf9e
+  assets/main/config.json                  08407ea0acc18741e57628693966dd9b17f2e131f00cbb0c349b9afa13137ea9
+  cocos-js/_virtual_cc-Bp5iGE8z.js          2,522,764 bytes (engine runtime chunk)
+
+Cocos CLI exit codes: 32 = invalid build parameters, 34 = unexpected build
+error, 36 = build success (per Cocos Creator 3.8 “Publish from the Command
+Line”). The exit code 36 was observed for both builds.
+
+Notes:
+  - The reference build is checked in and is the build exercised by
+    npm run test:e2e.
+  - The starter build is a local verification artifact; it is intentionally
+    excluded from git. The starter itself is committed.
+  - The build includes Cocos Engine 3.8.8 (MIT). Cocos Creator itself is not
+    distributed. Local filesystem paths in the raw stdout logs were redacted
+    before committing.

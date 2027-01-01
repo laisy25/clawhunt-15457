@@ -1,0 +1,30 @@
+{
+  "name": "OVERLOAD CORRIDOR original sprite pack",
+  "license": "CC0-1.0",
+  "generator": "tools/gen-assets.py",
+  "dimensions": "128x128 RGBA PNG; SVG 128x128",
+  "files": [
+    "player.png",
+    "player.svg",
+    "grunt.png",
+    "grunt.svg",
+    "spitter.png",
+    "spitter.svg",
+    "charger.png",
+    "charger.svg",
+    "bomber.png",
+    "bomber.svg",
+    "boss.png",
+    "boss.svg",
+    "reticle.png",
+    "reticle.svg",
+    "bullet_pulse.png",
+    "bullet_pulse.svg",
+    "bullet_scatter.png",
+    "bullet_scatter.svg",
+    "bullet_rail.png",
+    "bullet_rail.svg",
+    "bullet_enemy.png",
+    "bullet_enemy.svg"
+  ]
+}

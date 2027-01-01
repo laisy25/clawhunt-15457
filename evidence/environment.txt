@@ -1,0 +1,38 @@
+OVERLOAD CORRIDOR — verification environment
+Date: 2027-01-01 (Asia/Shanghai)
+
+OS: Microsoft Windows 11 家庭版 中文版, version 10.0.26300
+CPU/arch: x64, AMD64
+Node.js: v24.14.0
+npm: 11.9.0
+Chrome: 159.0.8154.113 (headless, WebGL via SwiftShader)
+Cocos Creator: 3.8.8 (Windows x64)
+Cocos Engine: 3.8.8 (MIT, embedded in prebuilt)
+Cocos Creator installer SHA-256: E365030AA4F24B515F499CF093CD86FDF38A0F763B5FBCACB20E96253E0FCC0B
+Test tooling: esbuild 0.28.2, playwright-core 1.66.1
+Python/Pillow (asset generation only): Python 3.14.0, Pillow 12.1.1
+Design resolution: 1280x720, deviceScaleFactor 1
+Game logic: fixed 60 Hz, 1/60 s per tick
+Default seed: 20261229
+Repository: https://github.com/laisy25/clawhunt-15457
+
+Commands (from repository root):
+  npm ci
+  npm test
+  npm run test:e2e
+  npm run test:starter
+  npm --prefix starter run smoke
+  npm run serve
+
+Final results:
+  npm test: 25 tests, 25 pass, 0 fail
+  npm run test:e2e: 19 checks, 19 pass, 0 browser console/page errors
+  reference build: exit 36; starter build: exit 36
+  winning replay (seed 20261229): victory, 4066 ticks, 67.8 s in-game,
+    score 6850, HP 84, hash 677d1c5e
+  idle replay: defeat, 537 ticks, hash 8d0430d7
+  second seed 20261230 (scripted self-test): victory, 4047 ticks, score 7000,
+    HP 76, hash 55825396
+
+Declared but not tested: Node 20.19-22, Linux, macOS, Edge, Firefox, Safari,
+mobile/touch, native builds, Cocos Creator GUI on another OS.

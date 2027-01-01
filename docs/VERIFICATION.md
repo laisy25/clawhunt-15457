@@ -1,0 +1,160 @@
+# Verification summary
+
+Date: 2027-01-01 (Asia/Shanghai)
+Environment: Windows 11 10.0.26300, Node.js 24.14.0, npm 11.9.0, Chrome
+159.0.8154.113 (headless), Cocos Creator 3.8.8.
+
+All commands were run from the repository root unless noted. Raw logs and
+screenshots are under `evidence/`; the delivery note records the final git
+commit and the post-push clone verification.
+
+## 1. Build
+
+| Target | Command | Result |
+| --- | --- | --- |
+| Reference | `CocosCreator.exe --project <repo>/reference --build "platform=web-mobile;buildPath=<repo>/reference/build"` | exit 36; 14 s; 26 files, 3,487,582 bytes |
+| Starter | `CocosCreator.exe --project <repo>/starter --build "platform=web-mobile;buildPath=<repo>/starter/build"` | exit 36; 13 s; 26 files, 3,460,396 bytes (local check output, not committed) |
+
+Cocos Creator 3.8.8 installer: 1,027,270,586 bytes, SHA-256
+`E365030AA4F24B515F499CF093CD86FDF38A0F763B5FBCACB20E96253E0FCC0B`.
+The reference build is checked in; the starter build is intentionally not.
+Build logs are in `evidence/cocos-*-build.log`; local paths in those logs were
+redacted. `evidence/build.txt` lists selected output hashes.
+
+## 2. Unit / simulation tests
+
+```
+npm ci
+npm test
+```
+
+Result: **25 tests, 25 pass, 0 fail** (`evidence/unit-tests.txt`).
+
+- 23 tests in `tests/unit/core.test.mjs`: 20 behavior tests that run for any
+  sim target plus `REPLAY-01`, `REPLAY-02`, `BUILD-01` (reference-only).
+- 2 tests in `tests/unit/starter.test.mjs`: starter smoke and stub/no-hook check.
+- The suite uses the pure simulation bundled by `tools/build-sim.mjs`; no
+  Cocos editor or browser is needed for it.
+- The full 25 on reference includes the fixed winning/idle replay hashes and
+  the prebuilt artifact check. `npm run test:starter` skips the three
+  reference-only tests; the delivered starter's TODO stubs intentionally fail
+  the remaining behavior tests until implemented.
+
+Known-answer results from the reference run:
+
+| Check | Result |
+| --- | --- |
+| `MOVE-01` | x=240 after 60 ticks |
+| `DASH-01` | 180 px; `dashTicksRemaining=0`, `invuln=4` after 9 ticks |
+| `DASH-03` | second dash only on tick 49 |
+| `RELOAD-01` | full magazine after the 66-tick reload |
+| `BOSS-01` | 600→phase 1; 594→phase 2; 297→phase 3 on the next tick |
+| `WEAPON-01` | scatter 6 pellets; rail kills exactly 3 of 4 lined-up grunts |
+| `REPLAY-01` | 4066 frames, victory, score 6850, HP 84, hash `677d1c5e` |
+| `REPLAY-02` | 537 no-input frames, defeat, hash `8d0430d7` |
+| `DETERMINISM-01` | same seed+inputs → same hash; different seed → different hash |
+
+## 3. Browser end-to-end
+
+```
+npm ci
+npm run test:e2e
+```
+
+Result: **19/19 checks pass, 0 browser console/page errors**
+(`evidence/e2e.json`, `evidence/e2e.txt`, `evidence/screenshots/`).
+
+Checks cover:
+
+- 1280×720 canvas; title with zero ticks;
+- click to start; real WASD movement; real mouse fire and ammo consumption;
+- R reload; Escape pause with frozen tick; Escape resume;
+- Digit2 weapon switch; Space dash;
+- winning fixture: victory, tick/score/HP and hash `677d1c5e` (Node/Chrome
+  agreement);
+- `window.__OC_RESULT__` publication;
+- idle defeat fixture: defeat + hash `8d0430d7`;
+- Enter restart after defeat;
+- Boss phase 2 at tick 3100 on the winning fixture;
+- no console/page errors.
+
+Screenshots: `01-title.png`, `02-paused.png`, `03-gameplay.png`,
+`04-victory.png`, `05-defeat.png`, `06-boss.png`, all 1280×720.
+
+The E2E starts its own static server with `tools/static-server.mjs`; no
+checked-in port is required. `npm run serve` is the manual equivalent on port
+8080.
+
+## 4. Scripted self-tests (not an independent Agent review)
+
+| Run | Seed | Result | In-game time | HP | Score | Hash | Input log |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 20261229 | victory | 67.8 s / 4066 ticks | 84 | 6850 | `677d1c5e` | `tests/fixtures/replay-win.json` |
+| 2 | 20261230 | victory | 67.5 s / 4047 ticks | 76 | 7000 | `55825396` | `tests/fixtures/replay-win-seed2.json` |
+
+Both are deterministic policy-bot runs in the Node simulation
+(`tools/bot.mjs`), not keyboard/mouse UI trials. They demonstrate that the
+rules are completable on two seeds and provide input logs; they do **not**
+satisfy the independent Agent playtest protocol, which requires normal-URL
+keyboard/mouse play. See `playtest/PLAYTEST_RECORD.md`.
+
+### State-assisted UI run
+
+A further engineering self-test (`tools/ui-bot.mjs`) drove the **actual
+prebuilt browser game** through real Playwright keyboard/mouse events, using
+the read-only `window.__OC_TEST__.getState()` from a `?test=1` page for
+observations. It does not call `runReplay` and does not mutate state.
+Result: **victory**, 4225 ticks / 70.4 s, wave 5, score 7000, HP 60, hash
+`0bb80de9`, no console/page errors (`evidence/ui-bot.json`,
+`screenshots/ui-bot-gameplay.png`, `ui-bot-result.png`). This confirms that a
+full title→victory run works through the UI, but it is still **not** the
+official normal-URL, vision-only Agent protocol; it did not exercise manual
+reload or pause. It is not counted as a scored Agent pass.
+
+## 5. Starter checks
+
+```
+npm --prefix starter run smoke
+```
+
+Output: `starter smoke OK: 22 sprites; GameRoot UUID ...`. It verifies the
+Cocos project version, scene binding to `GameRoot`, 3 weapons/5 enemy types in
+the tuning data, 22 sprite files, and that the starter still contains TODO
+stubs and no reference `runReplay` hook.
+
+`npm run test:starter` bundles the starter simulation and runs the 22
+non-reference-only tests. The delivered starter intentionally fails the
+behavior tests (its `World` methods throw TODO); after implementing the TASK
+contract, the target is all non-reference-only tests passing.
+
+## 6. Verification boundaries
+
+- Only Windows 11, Node 24.14.0, Chrome 159.0.8154.113 and Cocos Creator 3.8.8
+  were executed. Node 20.19–22, Linux/macOS, Edge/Firefox/Safari, mobile/touch,
+  native packages and the Cocos Creator GUI on this/other OSes were not
+  verified.
+- The Cocos Creator CLI build requires a desktop session on Windows (the
+  editor is GUI-based). The checked-in prebuilt lets a buyer play without
+  installing Creator.
+- Cocos Creator is not distributed; the build includes Cocos Engine (MIT),
+  with its license in `licenses/`. The default Cocos splash is retained.
+- The reference renderer uses Cocos `Graphics`. The CC0 sprite pack is an
+  optional starter asset and is not loaded by the reference build (the build
+  excludes unused assets).
+- No human playtest, independent Agent playtest, customer acceptance,
+  accessibility review, or real-client endorsement is claimed. A
+  state-assisted UI self-test (real input + read-only test-mode state) did
+  complete the reference from title to victory; it is not the official
+  normal-URL, vision-only protocol and is not a scored pass.
+- The E2E tests the reference build, not a candidate. Candidate evaluation
+  uses TASK's behavior contract plus `playtest/AGENT_PLAYTEST.md`.
+- The runner environment had no network use in the game; `npm ci` and the
+  Cocos download need network access once.
+
+## 7. Reproducing from the final commit
+
+The delivery note gives the 40-character commit on `main`. A fresh clone of
+that commit was installed with `npm ci` and rechecked with the test commands
+in this document; the result is recorded in the delivery note. The tree's
+file hashes are in `MANIFEST.sha256` (generated from the files in the final
+commit, excluding the manifest itself).

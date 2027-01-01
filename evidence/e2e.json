@@ -1,0 +1,113 @@
+{
+  "package": "OVERLOAD CORRIDOR",
+  "startedAt": "2027-01-01T14:32:51.418Z",
+  "node": "v24.14.0",
+  "checks": [
+    {
+      "name": "canvas is 1280x720",
+      "pass": true,
+      "detail": "{\"width\":1280,\"height\":720}"
+    },
+    {
+      "name": "starts at title with zero ticks",
+      "pass": true,
+      "detail": "title/0"
+    },
+    {
+      "name": "a title click starts a playable run",
+      "pass": true,
+      "detail": "playing/15"
+    },
+    {
+      "name": "WASD moves the player",
+      "pass": true,
+      "detail": "x=124"
+    },
+    {
+      "name": "mouse fire consumes ammunition and produces shots",
+      "pass": true,
+      "detail": "shots=5 ammo=7,6,4"
+    },
+    {
+      "name": "R starts a reload",
+      "pass": true,
+      "detail": "reload=58"
+    },
+    {
+      "name": "Escape pauses and freezes the simulation",
+      "pass": true,
+      "detail": "paused 86->86"
+    },
+    {
+      "name": "Escape resumes the simulation",
+      "pass": true,
+      "detail": "playing/100"
+    },
+    {
+      "name": "Digit2 switches to the scatter weapon",
+      "pass": true,
+      "detail": "weapon=1"
+    },
+    {
+      "name": "Space triggers a dash",
+      "pass": true,
+      "detail": "dashes=1"
+    },
+    {
+      "name": "winning replay reaches victory",
+      "pass": true,
+      "detail": "{\"phase\":\"victory\",\"result\":{\"result\":\"victory\",\"seed\":20261229,\"tick\":4066,\"wave\":5,\"score\":6850,\"hp\":84,\"hash\":\"677d1c5e\"}}"
+    },
+    {
+      "name": "winning replay matches the Node fixture hash",
+      "pass": true,
+      "detail": "677d1c5e vs 677d1c5e"
+    },
+    {
+      "name": "winning replay matches tick/score/HP",
+      "pass": true,
+      "detail": "{\"tick\":4066,\"score\":6850,\"hp\":84}"
+    },
+    {
+      "name": "window.__OC_RESULT__ is published",
+      "pass": true,
+      "detail": "{\"result\":\"victory\",\"seed\":20261229,\"tick\":4066,\"wave\":5,\"score\":6850,\"hp\":84,\"hash\":\"677d1c5e\"}"
+    },
+    {
+      "name": "idle replay reaches defeat",
+      "pass": true,
+      "detail": "{\"phase\":\"defeat\",\"tick\":537,\"hp\":0,\"hash\":\"8d0430d7\",\"result\":{\"result\":\"defeat\",\"seed\":20261229,\"tick\":537,\"wave\":1,\"score\":0,\"hp\":0,\"hash\":\"8d0430d7\"}}"
+    },
+    {
+      "name": "defeat replay matches the Node fixture hash",
+      "pass": true,
+      "detail": "8d0430d7 vs 8d0430d7"
+    },
+    {
+      "name": "Enter restarts after defeat",
+      "pass": true,
+      "detail": "{\"phase\":\"playing\",\"tick\":14,\"hp\":100}"
+    },
+    {
+      "name": "the winning replay passes the boss phase-2 point",
+      "pass": true,
+      "detail": "{\"tick\":3100,\"phase\":\"playing\",\"boss\":{\"hp\":540,\"phase\":2},\"hash\":\"3f072b22\"}"
+    },
+    {
+      "name": "no browser console/page errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "screenshots": [
+    "evidence/screenshots/01-title.png",
+    "evidence/screenshots/02-paused.png",
+    "evidence/screenshots/03-gameplay.png",
+    "evidence/screenshots/04-victory.png",
+    "evidence/screenshots/05-defeat.png",
+    "evidence/screenshots/06-boss.png"
+  ],
+  "errors": [],
+  "finishedAt": "2027-01-01T14:32:59.919Z",
+  "ok": true
+}

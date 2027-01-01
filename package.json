@@ -1,0 +1,27 @@
+{
+  "name": "clawhunt-15457-overload-corridor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "OVERLOAD CORRIDOR — a complete Cocos Creator 3.8.8 top-down twin-stick shooter task package with starter, reference, executable acceptance tests and Agent playtest rubric.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build:sim": "node tools/build-sim.mjs reference",
+    "build:sim:starter": "node tools/build-sim.mjs starter",
+    "test": "npm run build:sim && node --test tests/unit/*.test.mjs",
+    "test:starter": "npm run build:sim:starter && node --test tests/unit/*.test.mjs",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "ui-bot": "node tools/ui-bot.mjs",
+    "verify": "npm test && npm run test:e2e",
+    "serve": "node tools/serve.mjs reference/build/web-mobile 8080",
+    "seed-scan": "npm run build:sim && node tools/seed-scan.mjs",
+    "manifest": "node tools/manifest.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1"
+  }
+}

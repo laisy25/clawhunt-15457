@@ -1,0 +1,17 @@
+node_modules/
+tests/.build/
+evidence/tmp/
+.DS_Store
+Thumbs.db
+
+# Cocos Creator generated project state (not part of the task package)
+reference/library/
+reference/temp/
+reference/local/
+reference/profiles/
+starter/library/
+starter/temp/
+starter/local/
+starter/profiles/
+reference/native/engine/android/**/assets
+starter/native/engine/android/**/assets

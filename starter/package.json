@@ -1,0 +1,10 @@
+{
+  "name": "overload-corridor-starter",
+  "creator": {
+    "version": "3.8.8"
+  },
+  "uuid": "9f2b7d6a-5c4e-4b8a-a1f3-2d7c9e6b4a10",
+  "scripts": {
+    "smoke": "node tests/smoke.test.mjs"
+  }
+}
