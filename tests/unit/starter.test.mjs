@@ -27,6 +27,7 @@ test('STARTER-02 · starter keeps the required public sim API and Cocos componen
     assert.match(world, /export class World/);
     assert.match(world, /tickOnce\(/);
     assert.match(world, /snapshot\(/);
+    assert.match(world, /injectEnemyBullet\(/);
     const gameRoot = read('starter/assets/scripts/GameRoot.ts');
     assert.match(gameRoot, /@ccclass\('GameRoot'\)/);
     assert.match(gameRoot, /class GameRoot/);

@@ -59,8 +59,8 @@ tool runs and records; it is not a claimed human-authored log.
    `55825396`). These are engineering self-tests, not independent UI playtests.
    Later added a state-assisted UI agent (`tools/ui-bot.mjs`) that reads the
    read-only `getState()` and sends real keyboard/mouse events: a full
-   title→victory run (4171 ticks, 69.5 s, HP 76, score 7000, hash
-   `001bfac2`, no console errors) on the rebuilt build. It is explicitly not the
+   title→victory run (4175 ticks, 69.6 s, HP 61, score 6850, hash
+   `f6221d98`, no console errors) on the rebuilt build. It is explicitly not the
    official normal-URL/vision-only Agent protocol.
 6. Created the original CC0 sprite pack with `tools/gen-assets.py`
    (11 subjects × SVG/PNG + manifest) for starter/reference.
@@ -97,12 +97,37 @@ in a follow-up commit without rewriting history:
    `LICENSE_DragonBones.txt`); `THIRD_PARTY_NOTICES.md`, `SOURCES.md`,
    `TASK.md` and `README.md` were updated. In addition, the unused **Spine**
    and **DragonBones** modules were disabled in both projects' `engine.json`,
-   and the reference/starter builds were re-run. The rebuilt reference is 19
-   files / 2,558,709 bytes with no `spine*` or `dragon-bone*` runtime files;
-   the starter rebuild is 19 files / 2,531,523 bytes (local only). `npm test`
-   (25/25), E2E (19/19), and the state-assisted UI run (victory, 4171 ticks,
-   hash `001bfac2`) were re-executed on the rebuilt reference. Build logs,
-   output hashes and sizes in `evidence/` were updated; paths were redacted.
+   and the reference/starter builds were re-run. After the engine-module
+   rebuild the reference was 19 files / 2,558,709 bytes with no `spine*` or
+   `dragon-bone*` runtime files (starter 19 / 2,531,523, local only); after
+   the round-2 `injectEnemyBullet` helper addition the final sizes are
+   2,558,893 / 2,531,619 bytes. `npm test`
+   (25/25), E2E (19/19), and the state-assisted UI run were re-executed on the
+   rebuilt reference (the final round-2 UI run was 4175 ticks, hash
+   `f6221d98`). Build logs, output hashes and sizes in `evidence/` were
+   updated; paths were redacted.
+
+## Review round 2 follow-up (2027-01-01)
+
+The second review found no fatal issues and suggested reducing candidate-test
+coupling and making the simulation-only scope of `test:starter` explicit.
+
+- Added `World.injectEnemyBullet(x,y,damage?)` (reference, starter skeleton,
+  TASK §7, starter checks) and refactored `tests/unit/core.test.mjs` so all
+  state reads go through `snapshot()`/`result()`; the old direct
+  `world.bullets.push` / `world.nextId` / internal object-field reads are gone.
+  `DASH-02` now uses the public injection helper.
+- Added prominent TASK §7/§12 and README/ENVIRONMENT notes that
+  `npm run test:starter` validates the simulation contract only, not the
+  renderer, `?test=1`, or `__OC_RESULT__`.
+- Final round-2 evidence on the rebuilt reference: 19 files / 2,558,893 bytes
+  (starter 19 / 2,531,619, local only), `npm test` 25/25, E2E 19/19, and
+  state-assisted UI run victory at 4175 ticks / 69.6 s / HP 61 / score 6850 /
+  hash `f6221d98`.
+- The commercial wording gap about the bid's "two internal Agent playtests"
+  remains disclosed (two scripted simulation bots + one state-assisted UI
+  self-test; no independent normal-URL Agent playtest). No private credentials
+  or new claims were added.
 
 ## Facts deliberately not claimed
 

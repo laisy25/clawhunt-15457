@@ -54,9 +54,9 @@ kept as an additional input log.
 | Observation | read-only `window.__OC_TEST__.getState()` from `?test=1` |
 | Input | real Playwright keyboard/mouse events (not `runReplay`) |
 | Result | `victory` |
-| Tick / in-game time | 4171 / 69.5 s |
-| Wave / score / HP | 5 / 7000 / 76 |
-| Final hash | `001bfac2` |
+| Tick / in-game time | 4175 / 69.6 s |
+| Wave / score / HP | 5 / 6850 / 61 |
+| Final hash | `f6221d98` |
 | Console/page errors | none |
 | Evidence | `evidence/ui-bot.json`, `evidence/screenshots/ui-bot-gameplay.png`, `ui-bot-result.png` |
 

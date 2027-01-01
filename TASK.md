@@ -213,6 +213,7 @@ class World {
   spawnEnemy(type: string, x?: number, y?: number): any;
   setPlayer(patch: { x?; y?; hp?; aimX?; aimY?; weapon? }): void;
   setBossHp(hp: number): void;
+  injectEnemyBullet(x: number, y: number, damage?: number): void;
 }
 ```
 
@@ -221,6 +222,9 @@ class World {
 - `stateHash()` 必须是包含所有影响未来状态的字段的确定性哈希；建议使用 `hashState(snapshot())`。Debug 方法不应凭空改动无关状态；`setBossHp` 只改 HP，阶段在下一 tick 按 5.4 生效。
 - `spawnEnemy(type,x?,y?)`：type 为 `grunt/spitter/charger/bomber/boss`；缺 x/y 时使用正常生成位置（Boss 为 `(0,180)`）。用于夹具，必须保持确定性。
 - `clearEnemies()` 清空敌人并清除死亡待结算标记（参考实现同时清 `bossKilled`）；`setSpawnEnabled`/`setWavesEnabled` 用于沙盒测试。
+- `injectEnemyBullet(x,y,damage?)` 放置一枚静止敌方子弹（默认 10 伤害），用于 `DASH-02` 等 i-frame 夹具。
+- **测试只读公开契约**：验收行为测试通过 `snapshot()`、`stateHash()`、`result()` 读取状态，只通过上面的公开调试入口注入夹具；它们不直接写 `player/enemies/bullets` 数组，也不依赖这些对象除 `WorldSnapshot` 之外的内字段。`player/enemies/bullets` 仍可作为实现字段公开，但你可以把内部存储封装在 getter/私有数组之后，只要 `snapshot()` 与调试入口成立。
+- **注意分层**：`npm run test:starter` 只验证纯模拟行为合同，不验证 `GameRoot` 的渲染、`?test=1` 或 `__OC_RESULT__`；UI 与可用性由参考 E2E（只验证 reference 构建）和 `playtest/AGENT_PLAYTEST.md` 的试玩协议覆盖。
 
 ## 8. `?test=1` 与重放接口（必须实现）
 
@@ -289,7 +293,7 @@ class World {
 1. `starter/` 能在 Cocos Creator 3.8.8 打开、构建为 web-mobile；1280×720 的成品可在 Chrome 中游玩。
 2. `World` API 与第 7 节的接口成立；固定 60 Hz、seed、确定性/重放成立；`?test=1` 与 `__OC_RESULT__` 成立。
 3. 画面/HUD/标题/暂停/结算/重开/操作与第 3 节一致；4 个普通波 + 三阶段 Boss 可通关。
-4. 行为测试（`npm run test:starter` 中非 reference-only 项）通过；starter 冒烟测试通过。
+4. 行为测试（`npm run test:starter` 中非 reference-only 项）通过；starter 冒烟测试通过。注意 `test:starter` 只验证模拟层；UI、`?test=1`、`__OC_RESULT__` 需另行按第 8/9 节验证。
 5. 不修改配置数值；新增素材/代码需原创或附许可证与来源；不加入网络依赖。
 
 > 参考成品与本任务包由 AI 辅助制作，制作过程、设计改版、来源与验证结果分别见 `docs/`、`SOURCES.md` 与 `evidence/`。这是本机技术能力与成果记录，不代表任何真实客户的验收或背书。

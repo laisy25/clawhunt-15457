@@ -56,6 +56,7 @@ for (const type of ['grunt', 'spitter', 'charger', 'bomber', 'boss']) {
 const world = read('assets/scripts/sim/world.ts');
 assert.ok(world.includes('export class World'), 'world.ts must export the World class');
 assert.ok(world.includes('tickOnce('), 'World must expose tickOnce');
+assert.ok(world.includes('injectEnemyBullet('), 'World must expose the injectEnemyBullet fixture helper');
 const gameRoot = read('assets/scripts/GameRoot.ts');
 assert.ok(gameRoot.includes("@ccclass('GameRoot')"), 'GameRoot must be the Cocos component');
 assert.ok(gameRoot.includes('class GameRoot'), 'GameRoot class must exist');

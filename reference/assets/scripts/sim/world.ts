@@ -404,6 +404,27 @@ export class World {
         }
     }
 
+    /**
+     * Test-fixture helper: place a stationary enemy bullet at (x, y). The
+     * acceptance suite uses this instead of touching internal arrays.
+     */
+    public injectEnemyBullet(x: number, y: number, damage = 10): void {
+        this.bullets.push({
+            id: this.nextId++,
+            owner: 'enemy',
+            x,
+            y,
+            vx: 0,
+            vy: 0,
+            damage,
+            radius: 6,
+            lifeTicks: 60,
+            pierce: 0,
+            hitIds: [],
+            dead: false,
+        });
+    }
+
     /* ------------------------------------------------------------- internals */
 
     private resetState(seed: number): void {

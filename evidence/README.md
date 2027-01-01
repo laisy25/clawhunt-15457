@@ -12,7 +12,8 @@ ClawHunt delivery note.
 | `e2e.txt` | Human-readable E2E run log |
 | `e2e-stdout.txt` | Raw `npm run test:e2e` stdout (npm header + result) |
 | `ui-bot.json` | State-assisted UI self-test: read-only `getState`, real keyboard/mouse, full run |
-| `candidate-path.txt` | Round-1 candidate-path check: reference sim/renderer copied into starter; `test:starter` 22 pass / 3 reference-only skipped; smoke OK |
+| `candidate-path.txt` | Rounds 1–2 candidate-path check: reference sim/renderer copied into starter; `test:starter` 22 pass / 3 reference-only skipped; smoke OK; snapshot/injection test refactor |
+| `starter-smoke.txt` | `npm --prefix starter run smoke` output (22 sprites; required API/component binding) |
 | `npm-ci.txt` | `npm ci` install output |
 | `build.txt` | Reference/starter Cocos CLI build summary, output sizes, artifact SHA-256 |
 | `cocos-reference-build.log` | Raw reference Creator CLI build stdout, local paths redacted |

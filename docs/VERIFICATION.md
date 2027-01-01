@@ -12,8 +12,8 @@ commit and the post-push clone verification.
 
 | Target | Command | Result |
 | --- | --- | --- |
-| Reference | `CocosCreator.exe --project <repo>/reference --build "platform=web-mobile;buildPath=<repo>/reference/build"` | exit 36; 1 min 49 s; 19 files, 2,558,709 bytes |
-| Starter | `CocosCreator.exe --project <repo>/starter --build "platform=web-mobile;buildPath=<repo>/starter/build"` | exit 36; 13 s; 19 files, 2,531,523 bytes (local check output, not committed) |
+| Reference | `CocosCreator.exe --project <repo>/reference --build "platform=web-mobile;buildPath=<repo>/reference/build"` | exit 36; 13 s; 19 files, 2,558,893 bytes |
+| Starter | `CocosCreator.exe --project <repo>/starter --build "platform=web-mobile;buildPath=<repo>/starter/build"` | exit 36; 12 s; 19 files, 2,531,619 bytes (local check output, not committed) |
 
 Cocos Creator 3.8.8 installer: 1,027,270,586 bytes, SHA-256
 `E365030AA4F24B515F499CF093CD86FDF38A0F763B5FBCACB20E96253E0FCC0B`.
@@ -40,6 +40,12 @@ Result: **25 tests, 25 pass, 0 fail** (`evidence/unit-tests.txt`).
   public `World` API / Cocos component binding check.
 - The suite uses the pure simulation bundled by `tools/build-sim.mjs`; no
   Cocos editor or browser is needed for it.
+- Behavior tests read state **only through `snapshot()`/`result()`** and inject
+  the stationary enemy bullet used by `DASH-02` through the public
+  `world.injectEnemyBullet(x, y, damage)` fixture helper. They do not touch
+  `world.player`, `world.enemies`, `world.bullets` or private object fields, so
+  a candidate may encapsulate its internal storage while keeping the TASK §7
+  API and snapshot contract.
 - The full 25 on reference includes the fixed winning/idle replay hashes and
   the prebuilt artifact check. `npm run test:starter` skips the three
   reference-only tests; the delivered starter's TODO stubs intentionally fail
@@ -109,8 +115,8 @@ A further engineering self-test (`tools/ui-bot.mjs`) drove the **actual
 prebuilt browser game** through real Playwright keyboard/mouse events, using
 the read-only `window.__OC_TEST__.getState()` from a `?test=1` page for
 observations. It does not call `runReplay` and does not mutate state.
-Result: **victory**, 4171 ticks / 69.5 s, wave 5, score 7000, HP 76, hash
-`001bfac2`, no console/page errors (`evidence/ui-bot.json`,
+Result: **victory**, 4175 ticks / 69.6 s, wave 5, score 6850, HP 61, hash
+`f6221d98`, no console/page errors (`evidence/ui-bot.json`,
 `screenshots/ui-bot-gameplay.png`, `ui-bot-result.png`). This confirms that a
 full title→victory run works through the UI, but it is still **not** the
 official normal-URL, vision-only Agent protocol; it did not exercise manual
@@ -133,11 +139,11 @@ non-reference-only tests. The delivered starter intentionally fails the
 behavior tests (its `World` methods throw TODO); after implementing the TASK
 contract, the target is all non-reference-only tests passing.
 
-**Candidate-path check (round-1 fix):** in a temporary copy, the reference
+**Candidate-path check (rounds 1–2):** in a temporary copy, the reference
 `world.ts` and `GameRoot.ts` were copied into the starter. `npm ci`,
-`npm run test:starter` and the starter smoke then produced: **22 pass / 0 fail
-/ 3 skipped** (skipped: `REPLAY-01`, `REPLAY-02`, `BUILD-01`) and smoke OK.
-This verifies TASK §12's candidate completion standard. See
+`npm run test:starter` and the starter smoke produced: **22 pass / 0 fail /
+3 skipped** (skipped: `REPLAY-01`, `REPLAY-02`, `BUILD-01`) and smoke OK. This
+was re-run after the round-2 snapshot/injection test refactor. See
 `evidence/candidate-path.txt`.
 
 ## 6. Verification boundaries
@@ -173,12 +179,31 @@ This verifies TASK §12's candidate completion standard. See
   to `licenses/cocos-engine-third-party/` (including Spine and DragonBones).
   The unused Spine/DragonBones modules were disabled in both projects'
   `engine.json`; after rebuilding, the reference prebuilt is 19 files /
-  2,558,709 bytes and contains no `spine*`/`dragon-bone*` files. The
-  reference/starter build logs and hashes were regenerated.
+  2,558,893 bytes (after the round-2 helper addition; the engine-module
+  rebuild itself was 2,558,709 bytes) and contains no
+  `spine*`/`dragon-bone*` files. The reference/starter build logs and hashes
+  were regenerated.
 - Re-executed after the rebuild: `npm test` 25/25, E2E 19/19, state-assisted
-  UI run victory (4171 ticks, 69.5 s, HP 76, score 7000, hash `001bfac2`).
+  UI run victory (final round-2 build: 4175 ticks, 69.6 s, HP 61, score 6850,
+  hash `f6221d98`).
 - No independent normal-URL Agent playtest was added; the self-test status is
   unchanged and explicitly stated.
+
+## 7.1 Round-2 review follow-up
+
+- To remove acceptance-test coupling to internal storage, `tests/unit/core.test.mjs`
+  now reads state through `snapshot()`/`result()` only and uses the public
+  `world.injectEnemyBullet()` fixture helper for the `DASH-02` bullet. The
+  helper is specified in TASK §7; the starter skeleton, `STARTER-02` and the
+  starter smoke check include it.
+- TASK §7 and the README/ENVIRONMENT now state prominently that
+  `npm run test:starter` covers the **simulation contract only**; it does not
+  prove rendering, `?test=1` or `__OC_RESULT__`. Those remain covered by the
+  reference E2E and the Agent playtest protocol.
+- The unaddressed commercial point (the bid's phrase “two internal Agent
+  playtests” versus the delivered two scripted-bot runs plus one state-assisted
+  UI self-test) is disclosed in the delivery note and
+  `playtest/PLAYTEST_RECORD.md`; no independent Agent playtest is claimed.
 
 ## 8. Reproducing from the final commit
 

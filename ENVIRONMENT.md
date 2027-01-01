@@ -51,7 +51,10 @@ npm --prefix starter run smoke
 - `npm run test:starter` bundles `starter/assets/scripts/sim/index.ts`. In the
   delivered starter the TODO stubs fail the behavior tests; that is expected.
   `REPLAY-01`, `REPLAY-02` and `BUILD-01` are reference-only and are skipped
-  for the starter target.
+  for the starter target. This target validates the **simulation contract
+  only**; it does not validate `GameRoot` rendering, `?test=1`, or
+  `__OC_RESULT__`. Those are covered by the reference E2E and the Agent
+  playtest protocol.
 
 ## Rebuilding the Cocos projects
 
@@ -98,8 +101,8 @@ Creator build):
   537 empty frames. Their Node and Chrome hashes are checked to match.
 - `tools/ui-bot.mjs` is an optional engineering UI self-test: it reads the
   read-only `getState()` from a `?test=1` page and sends real keyboard/mouse
-  input. It completed a title→victory run (4171 ticks, 69.5 s, HP 76, score
-  7000, hash `001bfac2`) with no console errors, but it is not the official
+  input. It completed a title→victory run (4175 ticks, 69.6 s, HP 61, score
+  6850, hash `f6221d98`) with no console errors, but it is not the official
   normal-URL/vision-only Agent protocol and is not a scored pass.
 
 ## Known limits

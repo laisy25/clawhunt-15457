@@ -20,7 +20,7 @@ records what was actually executed and what was not.
 | --- | --- | --- | --- | --- |
 | R1 | Cocos 3.8.8 project; 1280×720 web-mobile; no runtime network | `BUILD-01` (reference-only); E2E load; `ENVIRONMENT.md` | `index.html` + `cocos-js/cc.js` exist; browser canvas 1280×720; no console/page errors; build exit 36 | Build log, prebuilt, `evidence/e2e.json` |
 | R2 | WASD/arrows, mouse aim, LMB fire, normalized movement, wall clamp | `MOVE-01/02/03`, `FIRE-01`, E2E move/fire | 60 tick moveX=+1 → x=240; diagonal total 240; boundary clamp to 582/252; pulse fire consumes ammo and spawns a bullet; E2E real input moves x and consumes ammo | `TASK.md` §3/§5.1; screenshots 03 |
-| R3 | Space dash 180 px, 12-tick i-frames, 48-tick cooldown, absorbs bullets during i-frames | `DASH-01/02/03`, E2E dash | 9 dash ticks → 180 px; 12-tick invuln window; second dash only at tick 49; direct bullet during window does 0 damage, after window hurts | `TASK.md` §5.1; HUD dash state |
+| R3 | Space dash 180 px, 12-tick i-frames, 48-tick cooldown, absorbs bullets during i-frames | `DASH-01/02/03`, E2E dash | 9 dash ticks → 180 px; 12-tick invuln window; second dash only at tick 49; direct injected bullet during window does 0 damage, after window hurts | `TASK.md` §5.1; HUD dash state; `injectEnemyBullet` fixture |
 | R4 | Three weapons, ammo, fire cadence, auto/manual reload, switch, rail pierce | `FIRE-01`, `WEAPON-01`, `RELOAD-01/02`, E2E R/2 | 7-tick pulse interval; 6 scatter pellets ×5; rail 40 dmg/pierce 3; magazine/reload exact tick; auto reload on empty; manual R; switch cancels reload | `TASK.md` §5.2 |
 | R5 | Four enemy behaviours, telegraphs, contact/projectile/blast damage, scores | `ENEMY-01/02/03/04` | Grunt contact damage; spitter visible telegraph + projectile; charger approach→telegraph→charge→recover; bomber fuse 33 ticks → 22 damage | `TASK.md` §5.3 |
 | R6 | 4 normal waves + Boss wave; heal/refill intermission; win/lose/restart | `WAVE-01`, `BOSS-02`, `DEFEAT-01`, `RESTART-01`, E2E victory/defeat/restart | Wave 1 clear → +15 HP, full ammo, 150-tick intermission, wave 2; Boss kill → victory; HP 0 → defeat; Enter restart resets tick/wave/HP/ammo | `TASK.md` §5.5; fixtures |
@@ -67,7 +67,7 @@ records what was actually executed and what was not.
 | --- | --- | --- |
 | Cocos Creator 3.8.8 reference web-mobile build | exit 36 | `evidence/build.txt`, Cocos log |
 | Cocos Creator 3.8.8 starter web-mobile build | exit 36 | `evidence/build.txt` |
-| Candidate-path check (reference sim/renderer copied into starter) | `test:starter` 22 pass / 0 fail / 3 skipped; smoke OK | `evidence/candidate-path.txt` |
+| Candidate-path check (reference sim/renderer copied into starter) | `test:starter` 22 pass / 0 fail / 3 skipped; smoke OK (after snapshot/injection refactor) | `evidence/candidate-path.txt` |
 | Node behavior tests `npm test` | 25/25 pass | `evidence/unit-tests.txt` |
 | Chrome E2E `npm run test:e2e` | 19/19 pass | `evidence/e2e.json`, `evidence/e2e.txt`, screenshots |
 | Winning replay (Node) | victory, 4066 ticks, score 6850, HP 84, hash `677d1c5e` | `evidence/unit-tests.txt`, `tests/fixtures/replay-win.json` |
@@ -75,7 +75,7 @@ records what was actually executed and what was not.
 | Idle defeat replay | defeat, 537 ticks, hash `8d0430d7` | `evidence/unit-tests.txt`, `evidence/e2e.json` |
 | Starter smoke | OK, 22 sprites, scene bound | `npm --prefix starter run smoke` output |
 | Seed-2 scripted self-test | victory, 4047 ticks, score 7000, HP 76, hash `55825396` | `playtest/PLAYTEST_RECORD.md`, `tests/fixtures/replay-win-seed2.json` |
-| State-assisted UI self-test (real input) | victory, 4171 ticks, 69.5 s, score 7000, HP 76, hash `001bfac2`; no console errors | `evidence/ui-bot.json`, `screenshots/ui-bot-*.png` |
+| State-assisted UI self-test (real input) | victory, 4175 ticks, 69.6 s, score 6850, HP 61, hash `f6221d98`; no console errors | `evidence/ui-bot.json`, `screenshots/ui-bot-*.png` |
 
 ## 6. What is not verified / known gaps
 

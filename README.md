@@ -26,6 +26,8 @@ npm run test:starter       # 把行为测试指向 starter/（reference-only 项
 npm --prefix starter run smoke
 ```
 
+> **分层说明**：`npm run test:starter` 只验证纯模拟行为合同（Node，不含 Cocos 渲染）与 starter 结构；**不验证** `GameRoot` 的渲染、`?test=1` 接口或 `__OC_RESULT__`。UI/可用性由 `npm run test:e2e`（只针对 reference 构建）和 `playtest/AGENT_PLAYTEST.md` 的试玩协议覆盖。
+
 - 预构建必须通过 HTTP 打开，不要直接双击 `index.html`（`file://` 下 Cocos 模块无法加载）。`npm run serve` 已经处理了 MIME、端口 8080 和 favicon。
 - 浏览器端到端默认用系统 Chrome（`channel: 'chrome'`）；可用 `CHROME_PATH=<chrome/edge 路径>` 或 `PW_CHANNEL=msedge` 覆盖。Linux/macOS 未实测。
 - 重建参考工程：用 Cocos Creator 3.8.8 打开 `reference/`，或命令行
@@ -54,7 +56,7 @@ npm --prefix starter run smoke
 | 候选路径（参考 sim/渲染器放进 starter） | `test:starter` **22 通过 / 0 失败 / 3 跳过**（reference-only）；starter smoke 通过 |
 | Chrome 端到端 `npm run test:e2e` | **19 / 19 通过**（1280×720，Chrome 159 headless） |
 | 参考 bot 通关（默认 seed） | **victory**，4066 tick ≈ 67.8 s，HP 84，分数 6850，hash `677d1c5e` |
-| 状态辅助 UI bot 完整通关（真实键鼠） | **victory**，4171 tick ≈ 69.5 s，HP 76，分数 7000，hash `001bfac2`；读取只读状态，非官方 normal-URL 协议 |
+| 状态辅助 UI bot 完整通关（真实键鼠） | **victory**，4175 tick ≈ 69.6 s，HP 61，分数 6850，hash `f6221d98`；读取只读状态，非官方 normal-URL 协议 |
 | 完整重放夹具 | `tests/fixtures/replay-win.json` 复现上述结果；Node 与 Chrome 哈希一致 |
 | 空输入失败夹具 | 537 tick 失败，hash `8d0430d7`；`tests/fixtures/replay-idle-lose.json` |
 | 参考实现素材 | 运行时使用 Cocos `Graphics` 程序化绘制；`assets/art` 提供原创 CC0 SVG/PNG 精灵包（本题参考未加载） |

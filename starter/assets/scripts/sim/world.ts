@@ -111,4 +111,9 @@ export class World {
     public setBossHp(_hp: number): void {
         throw new Error('TODO: implement World.setBossHp');
     }
+
+    /** Test-fixture helper: place a stationary enemy bullet at (x, y). */
+    public injectEnemyBullet(_x: number, _y: number, _damage = 10): void {
+        throw new Error('TODO: implement World.injectEnemyBullet');
+    }
 }

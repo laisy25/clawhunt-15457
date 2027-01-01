@@ -1,6 +1,6 @@
 {
   "package": "OVERLOAD CORRIDOR",
-  "startedAt": "2027-01-01T15:16:09.977Z",
+  "startedAt": "2027-01-01T15:44:22.241Z",
   "node": "v24.14.0",
   "checks": [
     {
@@ -16,12 +16,12 @@
     {
       "name": "a title click starts a playable run",
       "pass": true,
-      "detail": "playing/15"
+      "detail": "playing/16"
     },
     {
       "name": "WASD moves the player",
       "pass": true,
-      "detail": "x=116"
+      "detail": "x=120"
     },
     {
       "name": "mouse fire consumes ammunition and produces shots",
@@ -86,7 +86,7 @@
     {
       "name": "Enter restarts after defeat",
       "pass": true,
-      "detail": "{\"phase\":\"playing\",\"tick\":16,\"hp\":100}"
+      "detail": "{\"phase\":\"playing\",\"tick\":15,\"hp\":100}"
     },
     {
       "name": "the winning replay passes the boss phase-2 point",
@@ -108,6 +108,6 @@
     "evidence/screenshots/06-boss.png"
   ],
   "errors": [],
-  "finishedAt": "2027-01-01T15:16:18.785Z",
+  "finishedAt": "2027-01-01T15:44:30.853Z",
   "ok": true
 }

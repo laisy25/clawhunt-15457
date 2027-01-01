@@ -10,19 +10,20 @@ Commands (run from the delivery workspace):
   CocosCreator.exe --project <repo>/starter   --build "platform=web-mobile;buildPath=<repo>/starter/build"
 
 Results:
-  reference: exit code 36 (success), build task finished in 1 min 49 s
+  reference: exit code 36 (success), build task finished in 13 s
     output: reference/build/web-mobile
-    output: 19 files, 2,558,709 bytes (engine module config disables Spine and DragonBones)
+    output: 19 files, 2,558,893 bytes (engine module config disables Spine and DragonBones)
     log: evidence/cocos-reference-build.log (local paths redacted to <local-path>)
-  starter:   exit code 36 (success), build task finished in 13 s
+  starter:   exit code 36 (success), build task finished in 12 s
     output: starter/build/web-mobile (local verification output; not committed;
             starter/.gitignore excludes build/)
-    output: 19 files, 2,531,523 bytes
+    output: 19 files, 2,531,619 bytes
     log: evidence/cocos-starter-build.log (local paths redacted to <local-path>)
 
 Selected SHA-256 of reference build artifacts:
   index.html                               d4d05492ec96542081f1d76a6a615f9ae927913989e950dde5ecb8cfa0190ab9
   application.js                           359f85dd922e2568aa991af95a5c356a0102042c8918252987bfbd37f2153eb2
+  assets/main/index.js                     a7f1224580e5870c7d632c2029bf57f71fcff961febb8ab324806417cfd550ed
   assets/main/config.json                  08407ea0acc18741e57628693966dd9b17f2e131f00cbb0c349b9afa13137ea9
   cocos-js/cc.js                           2,222,166 bytes; SHA-256 65d5a19b3daba139c4e4cce1f018376754900a50e3df64a75cee7c319504e30a
 

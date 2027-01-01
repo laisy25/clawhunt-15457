@@ -1,18 +1,25 @@
-﻿Candidate-path check (review round 1)
+Candidate-path check (review round 2, after snapshot/injection test refactor)
 Date: 2027-01-01 (Asia/Shanghai)
+Environment: Windows 11, Node 24.14.0.
+
 Method: copy this package to a temporary candidate copy; replace
   starter/assets/scripts/sim/world.ts and starter/assets/scripts/GameRoot.ts
   with the reference versions (reference implementation copied into the starter),
   then run:
-  npm ci
-  npm run test:starter
-  npm --prefix starter run smoke
+    npm ci
+    npm run test:starter
+    npm --prefix starter run smoke
+
 Result:
   npm ci: success
   npm run test:starter: tests 25, pass 22, fail 0, skipped 3
     skipped: REPLAY-01, REPLAY-02, BUILD-01 (reference-only)
     passed: 20 behavior tests + STARTER-01/02 structural checks
-  starter smoke: starter smoke OK: 22 sprites; GameRoot UUID 5f0c2b8e-2a4d-4f6b-9c3e-7d1a2b3c4d5e
-Environment: Node 24.14.0, Windows 11.
-This verifies TASK section 12's candidate path after implementation. The starter
-smoke and STARTER-02 no longer require TODO/placeholder wording.
+  starter smoke: starter smoke OK: 22 sprites; GameRoot UUID
+    5f0c2b8e-2a4d-4f6b-9c3e-7d1a2b3c4d5e
+
+The behavior suite now reads state through snapshot()/result() only and uses
+the public world.injectEnemyBullet() helper for the DASH-02 i-frame fixture.
+It does not read or write world.player/enemies/bullets internals. TASK section
+7 specifies the helper. This verifies TASK section 12's candidate path after
+implementation.

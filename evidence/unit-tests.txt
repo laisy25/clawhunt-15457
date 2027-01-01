@@ -7,35 +7,35 @@
 > node tools/build-sim.mjs reference
 
 
-  tests\.build\sim.mjs  30.1kb
+  tests\.build\sim.mjs  30.5kb
 
-Done in 51ms
+Done in 35ms
 sim bundle (reference): tests\.build\sim.mjs
-✔ MOVE-01 · 60 ticks of moveX=+1 travels exactly 240 px (2.1209ms)
-✔ MOVE-02 · diagonal movement is normalised (240 px total in 60 ticks) (0.47ms)
-✔ MOVE-03 · arena boundary clamps the player circle (2.2003ms)
-✔ DASH-01 · dash covers 180 px in 9 ticks and starts a 12-tick invulnerability window (0.3007ms)
-✔ DASH-02 · dash i-frames absorb a direct bullet; after the window the same bullet hurts (0.388ms)
-✔ DASH-03 · dash cannot be reused until the 48-tick cooldown elapses (0.221ms)
-✔ FIRE-01 · pulse consumes a round per 7 ticks and a full magazine is 12 rounds (0.3477ms)
-✔ WEAPON-01 · 1/2/3 switch weapons; scatter fires 6 pellets, rail pierces up to 3 (0.7141ms)
-✔ RELOAD-01 · 66 ticks after the empty shot the pulse magazine is full again (0.6533ms)
-✔ RELOAD-02 · R starts a manual reload and the exact reload tick refills (0.3324ms)
-✔ ENEMY-01 · grunt closes distance and deals contact damage with invulnerability spacing (1.3735ms)
-✔ ENEMY-02 · spitter telegraphs and fires a visible projectile (0.6604ms)
-✔ ENEMY-03 · charger enters telegraph, then charge, then cooldown (0.4106ms)
-✔ ENEMY-04 · bomber fuse explodes for 22 damage after 33 fuse ticks (0.2366ms)
-✔ WAVE-01 · clearing wave 1 heals 15, refills ammunition and starts a 150-tick intermission (1.6948ms)
-✔ BOSS-01 · 66% / 33% thresholds switch phase on the following simulation tick (0.3291ms)
-✔ BOSS-02 · killing the boss ends the run with victory and boss score (0.3331ms)
-✔ DEFEAT-01 · HP 0 resolves as defeat; pause freezes ticks; restart resets the run (0.1673ms)
-✔ RESTART-01 · restart returns to wave 1 with full HP, full ammo and tick 0 (0.712ms)
-✔ DETERMINISM-01 · same seed + inputs gives the same hash; different seed does not (4.1037ms)
-✔ REPLAY-01 · recorded 4066-frame winning input script reproduces victory and hash (23.3914ms)
-✔ REPLAY-02 · recorded 537-frame no-input run reproduces defeat and hash (1.8576ms)
-✔ BUILD-01 · prebuilt web-mobile entry and Cocos engine bundle are present (1.3204ms)
-✔ STARTER-01 · starter project structure, scene binding and sprite manifest smoke check passes (176.3976ms)
-✔ STARTER-02 · starter keeps the required public sim API and Cocos component binding after implementation (1.2291ms)
+✔ MOVE-01 · 60 ticks of moveX=+1 travels exactly 240 px (2.1791ms)
+✔ MOVE-02 · diagonal movement is normalised (240 px total in 60 ticks) (0.4547ms)
+✔ MOVE-03 · arena boundary clamps the player circle (1.8617ms)
+✔ DASH-01 · dash covers 180 px in 9 ticks and starts a 12-tick invulnerability window (0.3239ms)
+✔ DASH-02 · dash i-frames absorb a direct bullet; after the window the same bullet hurts (0.4228ms)
+✔ DASH-03 · dash cannot be reused until the 48-tick cooldown elapses (0.3718ms)
+✔ FIRE-01 · pulse consumes a round per 7 ticks and a full magazine is 12 rounds (0.4463ms)
+✔ WEAPON-01 · 1/2/3 switch weapons; scatter fires 6 pellets, rail pierces up to 3 (0.7854ms)
+✔ RELOAD-01 · 66 ticks after the empty shot the pulse magazine is full again (2.2401ms)
+✔ RELOAD-02 · R starts a manual reload and the exact reload tick refills (0.4207ms)
+✔ ENEMY-01 · grunt closes distance and deals contact damage with invulnerability spacing (0.6099ms)
+✔ ENEMY-02 · spitter telegraphs and fires a visible projectile (0.7042ms)
+✔ ENEMY-03 · charger enters telegraph, then charge, then cooldown (0.5508ms)
+✔ ENEMY-04 · bomber fuse explodes for 22 damage after 33 fuse ticks (0.3183ms)
+✔ WAVE-01 · clearing wave 1 heals 15, refills ammunition and starts a 150-tick intermission (1.9297ms)
+✔ BOSS-01 · 66% / 33% thresholds switch phase on the following simulation tick (0.4003ms)
+✔ BOSS-02 · killing the boss ends the run with victory and boss score (0.3481ms)
+✔ DEFEAT-01 · HP 0 resolves as defeat; pause freezes ticks; restart resets the run (0.1728ms)
+✔ RESTART-01 · restart returns to wave 1 with full HP, full ammo and tick 0 (0.7712ms)
+✔ DETERMINISM-01 · same seed + inputs gives the same hash; different seed does not (3.2965ms)
+✔ REPLAY-01 · recorded 4066-frame winning input script reproduces victory and hash (31.5108ms)
+✔ REPLAY-02 · recorded 537-frame no-input run reproduces defeat and hash (1.2095ms)
+✔ BUILD-01 · prebuilt web-mobile entry and Cocos engine bundle are present (1.0803ms)
+✔ STARTER-01 · starter project structure, scene binding and sprite manifest smoke check passes (149.9876ms)
+✔ STARTER-02 · starter keeps the required public sim API and Cocos component binding after implementation (1.1304ms)
 ℹ tests 25
 ℹ suites 0
 ℹ pass 25
@@ -43,4 +43,4 @@ sim bundle (reference): tests\.build\sim.mjs
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 354.905
+ℹ duration_ms 351.0195
